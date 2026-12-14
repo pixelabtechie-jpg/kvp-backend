@@ -1,0 +1,17 @@
+package com.online.ecom.repository;
+
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.online.ecom.model.Attribute;
+
+@Repository
+public interface AttributeRepository extends JpaRepository<Attribute, UUID> {
+
+    Optional<Attribute> findByName(String name);
+
+    boolean existsByName(String name);
+}
